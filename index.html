@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#fff0f6">
-  <title>Rotina da Lice 💗</title>
+  <title>Rotina Temporária da Lice 💗</title>
 
   <style>
     :root {
@@ -17,9 +17,7 @@
       --white: #ffffff;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -129,18 +127,14 @@
       cursor: pointer;
     }
 
-    button:hover {
-      background: var(--pink-dark);
-    }
+    button:hover { background: var(--pink-dark); }
 
     button.secondary {
       background: #fbe5ef;
       color: var(--pink-dark);
     }
 
-    button.secondary:hover {
-      background: #f6d2e2;
-    }
+    button.secondary:hover { background: #f6d2e2; }
 
     button:focus-visible,
     select:focus-visible,
@@ -155,13 +149,8 @@
       font-size: 23px;
     }
 
-    .task-group {
-      margin-bottom: 22px;
-    }
-
-    .task-group:last-child {
-      margin-bottom: 0;
-    }
+    .task-group { margin-bottom: 22px; }
+    .task-group:last-child { margin-bottom: 0; }
 
     .task-group h3 {
       color: #bd648b;
@@ -181,9 +170,7 @@
       cursor: pointer;
     }
 
-    .task:hover {
-      background: #fff6fa;
-    }
+    .task:hover { background: #fff6fa; }
 
     .task input {
       flex-shrink: 0;
@@ -211,9 +198,7 @@
       color: #ad9ba4;
     }
 
-    .task.done {
-      background: #fff8fb;
-    }
+    .task.done { background: #fff8fb; }
 
     .note {
       background: var(--pink-light);
@@ -232,554 +217,473 @@
     }
 
     @media (max-width: 420px) {
-      body {
-        padding: 12px 9px 28px;
-      }
-
-      .panel {
-        padding: 14px;
-      }
+      body { padding: 12px 9px 28px; }
+      .panel { padding: 14px; }
     }
   </style>
 </head>
 
 <body>
-  <main class="container">
+<main class="container">
 
-    <header>
-      <h1>🌷 Minha Rotina 💗</h1>
-      <p>Um dia de cada vez, construindo a minha melhor versão. 💗</p>
-    </header>
+  <header>
+    <h1>🌷 Minha Rotina 💗</h1>
+    <p>Minha fase nova, meus objetivos e um dia de cada vez! ✨</p>
+  </header>
 
-    <section class="panel">
-      <label class="field-label" for="daySelect">
-        🌸 Escolha o dia da sua rotina
-      </label>
+  <section class="panel">
+    <label class="field-label" for="daySelect">
+      🌸 Escolha o dia da sua rotina
+    </label>
 
-      <select id="daySelect">
-        <option value="segunda">Segunda-feira</option>
-        <option value="terca">Terça-feira</option>
-        <option value="quarta">Quarta-feira</option>
-        <option value="quinta">Quinta-feira</option>
-        <option value="sexta">Sexta-feira</option>
-        <option value="sabado">Sábado</option>
-        <option value="domingo">Domingo</option>
-      </select>
-    </section>
+    <select id="daySelect">
+      <option value="segunda">Segunda-feira</option>
+      <option value="terca">Terça-feira</option>
+      <option value="quarta">Quarta-feira</option>
+      <option value="quinta">Quinta-feira</option>
+      <option value="sexta">Sexta-feira</option>
+      <option value="sabado">Sábado</option>
+      <option value="domingo">Domingo</option>
+    </select>
+  </section>
 
-    <section class="panel">
-      <div class="progress-info">
-        <strong>💗 Progresso do dia</strong>
-        <span id="progressText">0 de 0 tarefas · 0%</span>
-      </div>
+  <section class="panel">
+    <div class="progress-info">
+      <strong>💗 Progresso do dia</strong>
+      <span id="progressText">0 de 0 tarefas · 0%</span>
+    </div>
 
-      <div
-        class="progress-track"
-        id="progressTrack"
-        role="progressbar"
-        aria-label="Progresso das tarefas"
-        aria-valuemin="0"
-        aria-valuemax="100"
-        aria-valuenow="0"
-      >
-        <div id="progressBar"></div>
-      </div>
+    <div class="progress-track"
+      id="progressTrack"
+      role="progressbar"
+      aria-label="Progresso das tarefas"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0">
+      <div id="progressBar"></div>
+    </div>
 
-      <div class="buttons">
-        <button type="button" id="markAll">Marcar todas ✓</button>
-        <button type="button" class="secondary" id="unmarkAll">
-          Desmarcar todas
-        </button>
-      </div>
-    </section>
+    <div class="buttons">
+      <button type="button" id="markAll">Marcar todas ✓</button>
+      <button type="button" class="secondary" id="unmarkAll">
+        Desmarcar todas
+      </button>
+    </div>
+  </section>
 
-    <section class="panel">
-      <h2 id="dayTitle">Segunda-feira 🌷</h2>
-      <div id="taskList"></div>
-    </section>
+  <section class="panel">
+    <h2 id="dayTitle">Segunda-feira 🌷</h2>
+    <div id="taskList"></div>
+  </section>
 
-    <section class="panel">
-      <div class="note">
-        🌷 <strong>Meus lembretes:</strong><br>
-        🏡 Chegar da escola, almoçar e descansar antes da limpeza.<br>
-        🧹 Terminar a limpeza até 15h30 nos dias de caminhada.<br>
-        🚶‍♀️ Caminhar das 16h às 17h na segunda, terça e quinta.<br>
-        📚 Estudar depois de voltar da caminhada.<br>
-        💃 Quarta-feira é dia de dança, sem caminhada.<br>
-        ☔ Se chover, adaptar a rotina sem culpa.<br>
-        💗 Consistência vale mais que perfeição!
-      </div>
-    </section>
+  <section class="panel">
+    <div class="note">
+      🌷 <strong>Meus lembretes:</strong><br>
+      🏡 Estou morando temporariamente na casa da minha tia.<br>
+      📚 Estudos das 15h às 17h, conforme minhas necessidades.<br>
+      🧹 Ajudar na casa quando necessário.<br>
+      💧 Beber água ao longo do dia, inclusive na escola.<br>
+      🏃‍♀️ Movimento com flexibilidade e respeito ao meu corpo.<br>
+      💃 Quarta-feira é dia de dança.<br>
+      🧠 Sábado é dia de terapia.<br>
+      🌙 Às 20h30 começo a desacelerar.<br>
+      💗 Descanso também faz parte da rotina!
+    </div>
+  </section>
 
-    <footer>
-      Feito com carinho para você 💗 Um passo de cada vez!
-    </footer>
+  <footer>
+    Feito com carinho para a Lice 💗<br>
+    Consistência vale mais que perfeição!
+  </footer>
 
-  </main>
+</main>
 
-  <script>
-    const routine = {
-      segunda: {
-        title: "Segunda-feira 🌷",
-        groups: [
-          {
-            title: "🌅 Rotina da manhã",
-            tasks: [
-              ["05:00", "Acordar"],
-              ["05:00–05:10", "Arrumar a pia"],
-              ["05:10–05:20", "Arrumar o quarto"],
-              ["05:20–05:30", "Limpar a sujeira dos gatos"],
-              ["05:30–05:40", "Organizar a mochila"],
-              ["05:40–05:55", "Tomar café da manhã"],
-              ["05:55–06:25", "Fazer a higiene pessoal e se arrumar"],
-              ["06:30", "Sair para a escola"]
-            ]
-          },
-          {
-            title: "🏫 Escola",
-            tasks: [
-              ["07:10–13:00", "Escola + bilíngue"]
-            ]
-          },
-          {
-            title: "🏡 Chegada, almoço e casa",
-            tasks: [
-              ["13:00–13:40", "Chegar em casa e almoçar"],
-              ["13:40–14:15", "Descansar depois do almoço"],
-              ["14:15–15:30", "Limpar e organizar a casa"]
-            ]
-          },
-          {
-            title: "🚶‍♀️ Caminhada",
-            tasks: [
-              ["15:30–16:00", "Trocar de roupa e se preparar para sair"],
-              ["16:00–17:00", "Caminhada e ensaio de dança na Prefeitura"],
-              ["17:00–17:30", "Voltar para casa e fazer uma pausa"]
-            ]
-          },
-          {
-            title: "📚 Estudos e noite",
-            tasks: [
-              ["17:30–18:45", "Estudar para a escola e para a ETEC"],
-              ["18:45–19:15", "Jantar"],
-              ["19:15–20:00", "Terminar tarefas ou revisar conteúdos, se necessário"],
-              ["20:00–20:40", "Tomar banho, organizar a mochila e separar a roupa"],
-              ["20:40–21:00", "Relaxar e se preparar para dormir"],
-              ["21:00", "Dormir"]
-            ]
-          }
+<script>
+const morning = [
+  ["05:00", "Acordar"],
+  ["05:00–06:00", "Higiene pessoal e se arrumar"],
+  ["06:00–06:30", "Tomar café da manhã e conferir a mochila"],
+  ["06:30", "Sair para a escola"]
+];
+
+function schoolAndAfternoon(end, schoolDescription = "Escola") {
+  return [
+    {
+      title: "🌅 Manhã e escola",
+      tasks: [
+        ...morning,
+        [`07:10–${end}`, schoolDescription]
+      ]
+    },
+    {
+      title: "🏡 Tarde na casa da tia",
+      tasks: [
+        ["13:30", "Chegar e almoçar"],
+        ["14:00–15:00", "Organizar minhas coisas e descansar"],
+        ["15:00–17:00", "Estudar, se necessário, conforme minha disposição"],
+        ["Durante a tarde", "Beber água"],
+        ["Quando necessário", "Ajudar nas tarefas da casa"]
+      ]
+    }
+  ];
+}
+
+function movementTasks() {
+  return [
+    ["Depois de buscar a Maitê", "Fazer uma pausa e combinar os exercícios"],
+    ["Quando estiver disponível", "20 agachamentos, 50 polichinelos e 20 abdominais (opcional e adaptável)"]
+  ];
+}
+
+const routine = {
+  segunda: {
+    title: "Segunda-feira 🌷",
+    groups: [
+      ...schoolAndAfternoon("13:00", "Escola + aula bilíngue"),
+      {
+        title: "👧 Fim de tarde",
+        tasks: [
+          ["17:00", "Buscar a Maitê"],
+          ...movementTasks()
         ]
       },
-
-      terca: {
-        title: "Terça-feira 🌸",
-        groups: [
-          {
-            title: "🌅 Rotina da manhã",
-            tasks: [
-              ["05:00", "Acordar"],
-              ["05:00–05:10", "Arrumar a pia"],
-              ["05:10–05:20", "Arrumar o quarto"],
-              ["05:20–05:30", "Limpar a sujeira dos gatos"],
-              ["05:30–05:40", "Organizar a mochila"],
-              ["05:40–05:55", "Tomar café da manhã"],
-              ["05:55–06:25", "Fazer a higiene pessoal e se arrumar"],
-              ["06:30", "Sair para a escola"]
-            ]
-          },
-          {
-            title: "🏫 Escola",
-            tasks: [
-              ["07:10–12:30", "Escola"]
-            ]
-          },
-          {
-            title: "🏡 Chegada, almoço e casa",
-            tasks: [
-              ["12:30–13:10", "Chegar em casa e almoçar"],
-              ["13:10–14:00", "Descansar depois do almoço"],
-              ["14:00–15:30", "Limpar e organizar a casa"]
-            ]
-          },
-          {
-            title: "🚶‍♀️ Caminhada",
-            tasks: [
-              ["15:30–16:00", "Trocar de roupa e se preparar para sair"],
-              ["16:00–17:00", "Caminhada e ensaio de dança na Prefeitura"],
-              ["17:00–17:30", "Voltar para casa e fazer uma pausa"]
-            ]
-          },
-          {
-            title: "📚 Estudos e noite",
-            tasks: [
-              ["17:30–18:45", "Estudar para a escola e para a ETEC"],
-              ["18:45–19:15", "Jantar"],
-              ["19:15–20:00", "Terminar tarefas ou revisar conteúdos, se necessário"],
-              ["20:00–20:40", "Tomar banho, organizar a mochila e separar a roupa"],
-              ["20:40–21:00", "Relaxar e se preparar para dormir"],
-              ["21:00", "Dormir"]
-            ]
-          }
-        ]
-      },
-
-      quarta: {
-        title: "Quarta-feira 💃",
-        groups: [
-          {
-            title: "🌅 Rotina da manhã",
-            tasks: [
-              ["05:00", "Acordar"],
-              ["05:00–05:10", "Arrumar a pia"],
-              ["05:10–05:20", "Arrumar o quarto"],
-              ["05:20–05:30", "Limpar a sujeira dos gatos"],
-              ["05:30–05:40", "Organizar a mochila"],
-              ["05:40–05:55", "Tomar café da manhã"],
-              ["05:55–06:25", "Fazer a higiene pessoal e se arrumar"],
-              ["06:30", "Sair para a escola"]
-            ]
-          },
-          {
-            title: "🏫 Escola",
-            tasks: [
-              ["07:10–12:30", "Escola"]
-            ]
-          },
-          {
-            title: "🏡 Tarde em casa",
-            tasks: [
-              ["12:30–13:10", "Chegar em casa e almoçar"],
-              ["13:10–13:50", "Descansar depois do almoço"],
-              ["13:50–14:50", "Limpar e organizar a casa"],
-              ["14:50–16:00", "Estudar para a escola e para a ETEC"],
-              ["16:00–16:30", "Fazer um lanche e descansar"],
-              ["16:30–17:15", "Terminar tarefas ou revisar conteúdos"],
-              ["17:15–18:00", "Se arrumar e ir para a escola de dança"]
-            ]
-          },
-          {
-            title: "💃 Dança e noite",
-            tasks: [
-              ["18:00–22:00", "Aulas de dança urbana e jazz (jazz temporário)"],
-              ["Depois da aula", "Voltar para casa, tomar banho e descansar"],
-              ["Antes de dormir", "Deixar o necessário separado para quinta-feira"]
-            ]
-          }
-        ]
-      },
-
-      quinta: {
-        title: "Quinta-feira 🌼",
-        groups: [
-          {
-            title: "🌅 Rotina da manhã",
-            tasks: [
-              ["05:00", "Acordar"],
-              ["05:00–05:10", "Arrumar a pia"],
-              ["05:10–05:20", "Arrumar o quarto"],
-              ["05:20–05:30", "Limpar a sujeira dos gatos"],
-              ["05:30–05:40", "Organizar a mochila"],
-              ["05:40–05:55", "Tomar café da manhã"],
-              ["05:55–06:25", "Fazer a higiene pessoal e se arrumar"],
-              ["06:30", "Sair para a escola"]
-            ]
-          },
-          {
-            title: "🏫 Escola",
-            tasks: [
-              ["07:10–13:30", "Escola + robótica"]
-            ]
-          },
-          {
-            title: "🏡 Chegada, almoço e casa",
-            tasks: [
-              ["13:30–14:00", "Chegar em casa e almoçar"],
-              ["14:00–14:30", "Descansar depois do almoço"],
-              ["14:30–15:30", "Limpar e organizar a casa"]
-            ]
-          },
-          {
-            title: "🚶‍♀️ Caminhada",
-            tasks: [
-              ["15:30–16:00", "Trocar de roupa e se preparar para sair"],
-              ["16:00–17:00", "Caminhada e ensaio de dança na Prefeitura"],
-              ["17:00–17:30", "Voltar para casa e fazer uma pausa"]
-            ]
-          },
-          {
-            title: "📚 Estudos e noite",
-            tasks: [
-              ["17:30–18:45", "Estudar para a escola e para a ETEC"],
-              ["18:45–19:15", "Jantar"],
-              ["19:15–20:00", "Terminar tarefas ou revisar conteúdos, se necessário"],
-              ["20:00–20:40", "Tomar banho, organizar a mochila e separar a roupa"],
-              ["20:40–21:00", "Relaxar e se preparar para dormir"],
-              ["21:00", "Dormir"]
-            ]
-          }
-        ]
-      },
-
-      sexta: {
-        title: "Sexta-feira 💗",
-        groups: [
-          {
-            title: "🌅 Rotina da manhã",
-            tasks: [
-              ["05:00", "Acordar"],
-              ["05:00–05:10", "Arrumar a pia"],
-              ["05:10–05:20", "Arrumar o quarto"],
-              ["05:20–05:30", "Limpar a sujeira dos gatos"],
-              ["05:30–05:40", "Organizar a mochila"],
-              ["05:40–05:55", "Tomar café da manhã"],
-              ["05:55–06:25", "Fazer a higiene pessoal e se arrumar"],
-              ["06:30", "Sair para a escola"]
-            ]
-          },
-          {
-            title: "🏫 Escola",
-            tasks: [
-              ["07:10–12:30", "Escola"]
-            ]
-          },
-          {
-            title: "🏡 Tarde em casa",
-            tasks: [
-              ["12:30–13:15", "Chegar em casa e almoçar"],
-              ["13:15–14:30", "Limpar e organizar a casa"],
-              ["14:30–16:00", "Estudar para a escola e para a ETEC"],
-              ["16:00 em diante", "Tempo livre para descansar e aproveitar"]
-            ]
-          },
-          {
-            title: "🌙 Noite",
-            tasks: [
-              ["À noite", "Jantar"],
-              ["Quando precisar", "Organizar alguma coisa para o fim de semana"],
-              ["No seu ritmo", "Relaxar e descansar"]
-            ]
-          }
-        ]
-      },
-
-      sabado: {
-        title: "Sábado 🌷",
-        groups: [
-          {
-            title: "☀️ Manhã",
-            tasks: [
-              ["07:00 (flexível)", "Acordar"],
-              ["De manhã", "Fazer a higiene pessoal e tomar café"],
-              ["Se necessário", "Ajudar com a limpeza da casa"],
-              ["Se necessário", "Estudar ou terminar tarefas escolares"]
-            ]
-          },
-          {
-            title: "🌸 Tarde e noite",
-            tasks: [
-              ["12:00–13:00", "Almoçar"],
-              ["À tarde", "Tempo livre, lazer e descanso"],
-              ["Se necessário", "Resolver alguma tarefa pendente"],
-              ["À noite", "Jantar e relaxar"],
-              ["Antes de dormir", "Descansar sem pressa"]
-            ]
-          }
-        ]
-      },
-
-      domingo: {
-        title: "Domingo 🌼",
-        groups: [
-          {
-            title: "☀️ Manhã",
-            tasks: [
-              ["07:00 (flexível)", "Acordar"],
-              ["De manhã", "Fazer a higiene pessoal e tomar café"],
-              ["De manhã", "Organizar a semana"],
-              ["Se necessário", "Revisar conteúdos da escola e da ETEC"]
-            ]
-          },
-          {
-            title: "🌸 Tarde",
-            tasks: [
-              ["12:00–13:00", "Almoçar"],
-              ["À tarde", "Descansar e aproveitar o tempo livre"],
-              ["Fim da tarde", "Conferir a mochila e separar o uniforme"],
-              ["Fim da tarde", "Conferir as tarefas e avaliações da semana"]
-            ]
-          },
-          {
-            title: "🌙 Noite",
-            tasks: [
-              ["À noite", "Jantar"],
-              ["Depois do jantar", "Relaxar e diminuir o ritmo"],
-              ["Antes de dormir", "Deixar tudo pronto para segunda-feira"]
-            ]
-          }
+      {
+        title: "🌙 Noite",
+        tasks: [
+          ["À noite", "Jantar e cuidar da higiene"],
+          ["Antes de dormir", "Organizar o necessário para amanhã"],
+          ["20:30", "Desacelerar e diminuir o uso do celular"],
+          ["21:00", "Dormir"]
         ]
       }
-    };
+    ]
+  },
 
-    const daySelect = document.getElementById("daySelect");
-    const dayTitle = document.getElementById("dayTitle");
-    const taskList = document.getElementById("taskList");
-    const progressBar = document.getElementById("progressBar");
-    const progressText = document.getElementById("progressText");
-    const progressTrack = document.getElementById("progressTrack");
-
-    function getWeekKey() {
-      const now = new Date();
-
-      const date = new Date(Date.UTC(
-        now.getFullYear(),
-        now.getMonth(),
-        now.getDate()
-      ));
-
-      const day = date.getUTCDay() || 7;
-      date.setUTCDate(date.getUTCDate() + 4 - day);
-
-      const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
-      const week = Math.ceil(
-        (((date - yearStart) / 86400000) + 1) / 7
-      );
-
-      return `${date.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
-    }
-
-    function getStorageKey(day) {
-      return `rotina-lice-${getWeekKey()}-${day}`;
-    }
-
-    function getSavedTasks(day) {
-      try {
-        return JSON.parse(localStorage.getItem(getStorageKey(day))) || {};
-      } catch (error) {
-        return {};
+  terca: {
+    title: "Terça-feira 🌸",
+    groups: [
+      ...schoolAndAfternoon("12:30"),
+      {
+        title: "👧 Fim de tarde",
+        tasks: [
+          ["17:00", "Buscar a Maitê"],
+          ...movementTasks()
+        ]
+      },
+      {
+        title: "🌙 Noite",
+        tasks: [
+          ["À noite", "Jantar e cuidar da higiene"],
+          ["Antes de dormir", "Organizar o necessário para amanhã"],
+          ["20:30", "Desacelerar"],
+          ["21:00", "Dormir"]
+        ]
       }
-    }
+    ]
+  },
 
-    function saveTasks(day, tasks) {
-      try {
-        localStorage.setItem(getStorageKey(day), JSON.stringify(tasks));
-      } catch (error) {
-        console.warn("Não foi possível salvar as tarefas neste navegador.");
+  quarta: {
+    title: "Quarta-feira 💃",
+    groups: [
+      ...schoolAndAfternoon("12:30"),
+      {
+        title: "💃 Preparação para a dança",
+        tasks: [
+          ["17:00–18:00", "Me arrumar para a dança enquanto minha tia busca a Maitê"],
+          ["12:30–17:20", "Horário de entrada da Maitê na escola (minha tia organiza a ida)"],
+          ["18:00", "Estar pronta para sair"],
+          ["18:30", "Começo da aula de dança"]
+        ]
+      },
+      {
+        title: "🌙 Depois da dança",
+        tasks: [
+          ["Depois da aula", "Voltar, tomar banho e descansar"],
+          ["Antes de dormir", "Deixar o necessário separado para quinta-feira"],
+          ["À noite", "Dormir no local combinado com a família"]
+        ]
       }
-    }
+    ]
+  },
 
-    function updateProgress() {
-      const checkboxes = [
-        ...taskList.querySelectorAll('input[type="checkbox"]')
-      ];
+  quinta: {
+    title: "Quinta-feira 🌼",
+    groups: [
+      ...schoolAndAfternoon("13:00", "Escola + robótica"),
+      {
+        title: "👧 Fim de tarde",
+        tasks: [
+          ["17:00", "Buscar a Maitê"],
+          ...movementTasks()
+        ]
+      },
+      {
+        title: "🌙 Noite",
+        tasks: [
+          ["À noite", "Jantar e cuidar da higiene"],
+          ["Antes de dormir", "Organizar o necessário para amanhã"],
+          ["20:30", "Desacelerar"],
+          ["21:00", "Dormir"]
+        ]
+      }
+    ]
+  },
 
-      const completed = checkboxes.filter(box => box.checked).length;
-      const total = checkboxes.length;
-      const percent = total === 0
-        ? 0
-        : Math.round((completed / total) * 100);
+  sexta: {
+    title: "Sexta-feira 💗",
+    groups: [
+      ...schoolAndAfternoon("12:30"),
+      {
+        title: "👧 Fim de tarde",
+        tasks: [
+          ["17:00", "Buscar a Maitê"],
+          ["Depois da busca", "Tempo livre ou movimento, se estiver disponível"],
+          ...movementTasks()
+        ]
+      },
+      {
+        title: "🌙 Noite",
+        tasks: [
+          ["À noite", "Jantar e aproveitar o tempo livre"],
+          ["20:30", "Desacelerar e se preparar para dormir"],
+          ["21:00", "Dormir, se possível"]
+        ]
+      }
+    ]
+  },
 
-      progressBar.style.width = `${percent}%`;
-      progressText.textContent =
-        `${completed} de ${total} tarefas · ${percent}%`;
+  sabado: {
+    title: "Sábado 🌷",
+    groups: [
+      {
+        title: "☀️ Manhã",
+        tasks: [
+          ["06:00", "Acordar"],
+          ["06:00–07:00", "Higiene pessoal e café da manhã"],
+          ["07:00–07:30", "Tempo livre e preparação para a terapia"],
+          ["08:00–08:40/09:00", "Terapia"],
+          ["Depois da terapia", "Continuar o dia na casa da tia"]
+        ]
+      },
+      {
+        title: "🌸 Tarde",
+        tasks: [
+          ["Durante o dia", "Beber água e fazer pausas"],
+          ["12:00–13:00 (aproximadamente)", "Almoçar"],
+          ["À tarde", "Tempo livre, lazer e descanso"],
+          ["Se necessário", "Estudar ou terminar tarefas escolares"],
+          ["Quando necessário", "Ajudar nas tarefas da casa"]
+        ]
+      },
+      {
+        title: "🏃‍♀️ Movimento e noite",
+        tasks: [
+          ...movementTasks(),
+          ["À noite", "Jantar e relaxar"],
+          ["Antes de dormir", "Descansar e aproveitar o fim de semana"]
+        ]
+      }
+    ]
+  },
 
-      progressTrack.setAttribute("aria-valuenow", String(percent));
-    }
+  domingo: {
+    title: "Domingo 🌼",
+    groups: [
+      {
+        title: "☀️ Manhã",
+        tasks: [
+          ["Horário flexível", "Acordar sem pressa"],
+          ["De manhã", "Higiene pessoal e café da manhã"],
+          ["Durante a manhã", "Organizar minhas coisas, se necessário"],
+          ["Se necessário", "Revisar conteúdos da escola"]
+        ]
+      },
+      {
+        title: "🌸 Tarde",
+        tasks: [
+          ["12:00–13:00 (aproximadamente)", "Almoçar"],
+          ["À tarde", "Descansar e aproveitar o tempo livre"],
+          ["Durante o dia", "Beber água"],
+          ["Quando necessário", "Ajudar nas tarefas da casa"],
+          ["Fim da tarde", "Conferir mochila, uniforme e tarefas da escola"]
+        ]
+      },
+      {
+        title: "🌙 Noite",
+        tasks: [
+          ["À noite", "Jantar"],
+          ["Depois do jantar", "Separar o necessário para segunda-feira"],
+          ["20:30", "Desacelerar e diminuir o uso do celular"],
+          ["21:00", "Dormir"]
+        ]
+      }
+    ]
+  }
+};
 
-    function renderDay(day) {
-      const dayData = routine[day];
-      const savedTasks = getSavedTasks(day);
+const daySelect = document.getElementById("daySelect");
+const dayTitle = document.getElementById("dayTitle");
+const taskList = document.getElementById("taskList");
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+const progressTrack = document.getElementById("progressTrack");
 
-      dayTitle.textContent = dayData.title;
-      taskList.replaceChildren();
+function getWeekKey() {
+  const now = new Date();
 
-      dayData.groups.forEach((group, groupIndex) => {
-        const groupElement = document.createElement("div");
-        groupElement.className = "task-group";
+  const date = new Date(Date.UTC(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+  ));
 
-        const heading = document.createElement("h3");
-        heading.textContent = group.title;
-        groupElement.appendChild(heading);
+  const day = date.getUTCDay() || 7;
+  date.setUTCDate(date.getUTCDate() + 4 - day);
 
-        group.tasks.forEach((task, taskIndex) => {
-          const taskId = `${groupIndex}-${taskIndex}`;
+  const yearStart = new Date(Date.UTC(
+    date.getUTCFullYear(), 0, 1
+  ));
 
-          const label = document.createElement("label");
-          label.className = "task";
+  const week = Math.ceil(
+    (((date - yearStart) / 86400000) + 1) / 7
+  );
 
-          const checkbox = document.createElement("input");
-          checkbox.type = "checkbox";
-          checkbox.checked = Boolean(savedTasks[taskId]);
+  return `${date.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
+}
 
-          const content = document.createElement("span");
-          content.className = "task-text";
+function getStorageKey(day) {
+  return `rotina-lice-temporaria-v2-${getWeekKey()}-${day}`;
+}
 
-          const time = document.createElement("span");
-          time.className = "task-time";
-          time.textContent = task[0];
+function getSavedTasks(day) {
+  try {
+    return JSON.parse(localStorage.getItem(getStorageKey(day))) || {};
+  } catch (error) {
+    return {};
+  }
+}
 
-          const description = document.createElement("span");
-          description.textContent = task[1];
+function saveTasks(day, tasks) {
+  try {
+    localStorage.setItem(getStorageKey(day), JSON.stringify(tasks));
+  } catch (error) {
+    console.warn("Não foi possível salvar as tarefas.");
+  }
+}
 
-          content.append(time, description);
-          label.append(checkbox, content);
+function updateProgress() {
+  const checkboxes = [
+    ...taskList.querySelectorAll('input[type="checkbox"]')
+  ];
 
-          if (checkbox.checked) {
-            label.classList.add("done");
-          }
+  const completed = checkboxes.filter(box => box.checked).length;
+  const total = checkboxes.length;
 
-          checkbox.addEventListener("change", () => {
-            label.classList.toggle("done", checkbox.checked);
+  const percent = total === 0
+    ? 0
+    : Math.round((completed / total) * 100);
 
-            const currentTasks = getSavedTasks(day);
-            currentTasks[taskId] = checkbox.checked;
-            saveTasks(day, currentTasks);
+  progressBar.style.width = `${percent}%`;
+  progressText.textContent =
+    `${completed} de ${total} tarefas · ${percent}%`;
 
-            updateProgress();
-          });
+  progressTrack.setAttribute("aria-valuenow", String(percent));
+}
 
-          groupElement.appendChild(label);
-        });
+function renderDay(day) {
+  const dayData = routine[day];
+  const savedTasks = getSavedTasks(day);
 
-        taskList.appendChild(groupElement);
+  dayTitle.textContent = dayData.title;
+  taskList.replaceChildren();
+
+  dayData.groups.forEach((group, groupIndex) => {
+    const groupElement = document.createElement("div");
+    groupElement.className = "task-group";
+
+    const heading = document.createElement("h3");
+    heading.textContent = group.title;
+    groupElement.appendChild(heading);
+
+    group.tasks.forEach((task, taskIndex) => {
+      const taskId = `${groupIndex}-${taskIndex}`;
+
+      const label = document.createElement("label");
+      label.className = "task";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = Boolean(savedTasks[taskId]);
+
+      const content = document.createElement("span");
+      content.className = "task-text";
+
+      const time = document.createElement("span");
+      time.className = "task-time";
+      time.textContent = task[0];
+
+      const description = document.createElement("span");
+      description.textContent = task[1];
+
+      content.append(time, description);
+      label.append(checkbox, content);
+
+      if (checkbox.checked) label.classList.add("done");
+
+      checkbox.addEventListener("change", () => {
+        label.classList.toggle("done", checkbox.checked);
+
+        const currentTasks = getSavedTasks(day);
+        currentTasks[taskId] = checkbox.checked;
+
+        saveTasks(day, currentTasks);
+        updateProgress();
       });
 
-      updateProgress();
+      groupElement.appendChild(label);
+    });
+
+    taskList.appendChild(groupElement);
+  });
+
+  updateProgress();
+}
+
+function setAllTasks(checked) {
+  const day = daySelect.value;
+  const savedTasks = {};
+
+  taskList.querySelectorAll(".task-group").forEach(
+    (groupElement, groupIndex) => {
+      groupElement.querySelectorAll(
+        'input[type="checkbox"]'
+      ).forEach((checkbox, taskIndex) => {
+        checkbox.checked = checked;
+        checkbox.closest(".task").classList.toggle("done", checked);
+        savedTasks[`${groupIndex}-${taskIndex}`] = checked;
+      });
     }
+  );
 
-    function setAllTasks(checked) {
-      const day = daySelect.value;
-      const savedTasks = {};
+  saveTasks(day, savedTasks);
+  updateProgress();
+}
 
-      taskList.querySelectorAll(".task-group").forEach(
-        (groupElement, groupIndex) => {
-          groupElement.querySelectorAll(
-            'input[type="checkbox"]'
-          ).forEach((checkbox, taskIndex) => {
-            checkbox.checked = checked;
-            checkbox.closest(".task").classList.toggle("done", checked);
+daySelect.addEventListener("change", () => {
+  renderDay(daySelect.value);
+});
 
-            savedTasks[`${groupIndex}-${taskIndex}`] = checked;
-          });
-        }
-      );
+document.getElementById("markAll").addEventListener(
+  "click",
+  () => setAllTasks(true)
+);
 
-      saveTasks(day, savedTasks);
-      updateProgress();
-    }
+document.getElementById("unmarkAll").addEventListener(
+  "click",
+  () => setAllTasks(false)
+);
 
-    daySelect.addEventListener("change", () => {
-      renderDay(daySelect.value);
-    });
-
-    document.getElementById("markAll").addEventListener("click", () => {
-      setAllTasks(true);
-    });
-
-    document.getElementById("unmarkAll").addEventListener("click", () => {
-      setAllTasks(false);
-    });
-
-    renderDay(daySelect.value);
-  </script>
+renderDay(daySelect.value);
+</script>
 </body>
 </html>
